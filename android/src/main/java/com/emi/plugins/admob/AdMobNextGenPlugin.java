@@ -190,8 +190,8 @@ public class AdMobNextGenPlugin extends Plugin {
 
         Boolean setCoarseLocationCollectionEnabled = call.getBoolean("setCoarseLocationCollectionEnabled");
         String maxAdContentRating = call.getString("maxAdContentRating", "");
-        Boolean tagForChildDirectedTreatment = call.hasOption("tagForChildDirectedTreatment") ? call.getBoolean("tagForChildDirectedTreatment") : null;
-        Boolean tagForUnderAgeOfConsent = call.hasOption("tagForUnderAgeOfConsent") ? call.getBoolean("tagForUnderAgeOfConsent") : null;
+        Boolean tagForChildDirectedTreatment = call.getData().has("tagForChildDirectedTreatment") ? call.getBoolean("tagForChildDirectedTreatment") : null;
+        Boolean tagForUnderAgeOfConsent = call.getData().has("tagForUnderAgeOfConsent") ? call.getBoolean("tagForUnderAgeOfConsent") : null;
         Boolean isTesting = call.getBoolean("isTesting", false);
 
         coreImplementation.initializeSDK(
