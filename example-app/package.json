@@ -27,8 +27,14 @@
     "capacitor-admob-nextgen": "file:.."
   },
   "devDependencies": {
-    "@capacitor/cli": "latest",
+    "@capacitor/cli": "^8.5.2",
     "vite": "^7.3.1"
+  },
+  "overrides": {
+    "@capacitor/cli": {
+      "rimraf": "^6.1.4",
+      "tar": "^8.0.2"
+    }
   },
   "author": "EMI INDO",
   "license": "MIT"

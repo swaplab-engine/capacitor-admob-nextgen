@@ -85,29 +85,6 @@ public class NativeExecutor: NSObject, NativeAdLoaderDelegate, NativeAdDelegate
     public func adLoader(_ adLoader: AdLoader, didReceive nativeAd: NativeAd) {
         nativeAd.delegate = self
 
-        nativeAd.paidEventHandler = { [weak self] adValue in
-            let multiplier = NSDecimalNumber(value: 1_000_000)
-            let microsValue = adValue.value.multiplying(by: multiplier)
-                .int64Value
-
-            var precisionStr = "UNKNOWN"
-            switch adValue.precision {
-
-            case .unknown: precisionStr = "UNKNOWN"
-            case .estimated: precisionStr = "ESTIMATED"
-            case .publisherProvided: precisionStr = "PUBLISHER_PROVIDED"
-            case .precise: precisionStr = "PRECISE"
-            @unknown default: precisionStr = "UNKNOWN"
-            }
-
-            let data: [String: Any] = [
-                "value": microsValue,
-                "currencyCode": adValue.currencyCode,
-                "precisionType": precisionStr,
-            ]
-            self?.fireEvent("onNativeAdPaid", data: data)
-        }
-
         DispatchQueue.main.async { [weak self] in
             guard let self = self,
                 let webView = self.plugin?.bridge?.webView,
@@ -256,6 +233,14 @@ public class NativeExecutor: NSObject, NativeAdLoaderDelegate, NativeAdDelegate
             self?.adContainer = nil
             self?.currentNativeAd = nil
         }
+    }
+
+    public func nativeAd(_ nativeAd: NativeAd, didRecordPaidEventWith adValue: AdValue) {
+        var ret = JSObject()
+        ret["valueMicros"] = adValue.value.stringValue
+        ret["currencyCode"] = adValue.currencyCode
+        ret["precisionType"] = adValue.precision.rawValue
+        fireEvent("onNativeAdPaid", data: ret)
     }
 
     public func nativeAdDidRecordImpression(_ nativeAd: NativeAd) {

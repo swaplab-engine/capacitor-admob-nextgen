@@ -78,17 +78,6 @@ import GoogleMobileAds
                 )
                 self.appOpenAd?.fullScreenContentDelegate = self
 
-                self.appOpenAd?.paidEventHandler = { [weak self] value in
-                    guard let self = self else { return }
-                    var ret = JSObject()
-                    ret["adUnitId"] = self.currentAdUnitId
-                    ret["valueMicros"] = value.value.stringValue  
-                    ret["currencyCode"] = value.currencyCode
-
-                    ret["precisionType"] = value.precision.rawValue
-                    self.plugin?.notifyListeners("onAppOpenAdPaid", data: ret)
-                }
-
                 self.isLoadingAd = false
                 self.loadTime = Date()
 
@@ -135,6 +124,15 @@ import GoogleMobileAds
                 call.resolve()
             }
         }
+    }
+
+    public func ad(_ ad: FullScreenPresentingAd, didRecordPaidEventWith adValue: AdValue) {
+        var ret = JSObject()
+        ret["adUnitId"] = self.currentAdUnitId
+        ret["valueMicros"] = adValue.value.stringValue 
+        ret["currencyCode"] = adValue.currencyCode
+        ret["precisionType"] = adValue.precision.rawValue
+        self.plugin?.notifyListeners("onAppOpenAdPaid", data: ret)
     }
 
     public func adWillPresentFullScreenContent(_ ad: FullScreenPresentingAd) {

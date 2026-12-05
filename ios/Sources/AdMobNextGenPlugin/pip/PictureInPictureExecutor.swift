@@ -83,16 +83,6 @@ import GoogleMobileAds_Private
                 self.pipAd = ad
                 self.pipAd?.delegate = self
 
-                self.pipAd?.paidEventHandler = { [weak self] value in
-                    guard let self = self else { return }
-                    var ret = JSObject()
-                    ret["adUnitId"] = adUnitId
-                    ret["valueMicros"] = value.value.stringValue
-                    ret["currencyCode"] = value.currencyCode
-                    ret["precisionType"] = value.precision.rawValue
-                    self.plugin?.notifyListeners("onPipAdPaid", data: ret)
-                }
-
                 self.lastLoadTime = Date().timeIntervalSince1970
 
                 var ret = JSObject()
@@ -141,6 +131,14 @@ import GoogleMobileAds_Private
             self.pipAd?.hide()
             self.pipAd = nil
         }
+    }
+
+    public func pictureInPictureAd(_ pictureInPictureAd: PictureInPictureAd, didRecordPaidEventWith value: AdValue) {
+            var ret = JSObject()
+            ret["valueMicros"] = value.value.stringValue
+            ret["currencyCode"] = value.currencyCode
+            ret["precisionType"] = value.precision.rawValue
+            self.plugin?.notifyListeners("onPipAdPaid", data: ret)
     }
 
     public func pictureInPictureAdDidShow(_ pictureInPictureAd: PictureInPictureAd) {

@@ -1,6 +1,6 @@
 {
   "name": "capacitor-admob-nextgen",
-  "version": "1.6.2-beta",
+  "version": "1.6.3-beta",
   "description": "Google Mobile Ads Next Gen SDK for Capacitor. High performance and modular architecture.",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",
@@ -58,10 +58,10 @@
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
-    "@capacitor/android": "^8.0.0",
-    "@capacitor/core": "^8.0.0",
+    "@capacitor/android": "^8.4.3",
+    "@capacitor/core": "^8.4.3",
     "@capacitor/docgen": "^0.3.1",
-    "@capacitor/ios": "^8.0.0",
+    "@capacitor/ios": "^8.4.3",
     "@ionic/eslint-config": "^0.4.0",
     "@ionic/prettier-config": "^4.0.0",
     "@ionic/swiftlint-config": "^2.0.0",

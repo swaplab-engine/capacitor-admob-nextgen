@@ -226,16 +226,6 @@ import GoogleMobileAds
         pendingView.delegate = self
         pendingView.isHidden = true  
 
-        pendingView.paidEventHandler = { [weak self] value in
-            guard let self = self else { return }
-            var ret = JSObject()
-            ret["adUnitId"] = self.lastAdUnitId
-            ret["valueMicros"] = value.value.stringValue
-            ret["currencyCode"] = value.currencyCode
-            ret["precisionType"] = value.precision.rawValue
-            self.plugin?.notifyListeners("onBannerAdPaid", data: ret)
-        }
-
         self.pendingBannerView = pendingView
         rootViewController.view.addSubview(pendingView)
 
@@ -549,6 +539,15 @@ import GoogleMobileAds
             ret["error"] = error.localizedDescription
             self.plugin?.notifyListeners("onBannerAdFailedToRefresh", data: ret)
         }
+    }
+
+    public func bannerView(_ bannerView: BannerView, didRecordPaidEventWith adValue: AdValue) {
+        var ret = JSObject()
+        ret["adUnitId"] = self.lastAdUnitId
+        ret["valueMicros"] = adValue.value.stringValue
+        ret["currencyCode"] = adValue.currencyCode
+        ret["precisionType"] = adValue.precision.rawValue
+        self.plugin?.notifyListeners("onBannerAdPaid", data: ret)
     }
 
     public func bannerViewDidRecordImpression(_ bannerView: BannerView) {

@@ -66,6 +66,23 @@ public class AdMobNextGenPlugin: CAPPlugin, CAPBridgedPlugin {
         ),
 
         CAPPluginMethod(
+            name: "loadSqueezebackAd",
+            returnType: CAPPluginReturnPromise
+        ),
+        CAPPluginMethod(
+            name: "showSqueezebackAd",
+            returnType: CAPPluginReturnPromise
+        ),
+        CAPPluginMethod(
+            name: "hideSqueezebackAd",
+            returnType: CAPPluginReturnPromise
+        ),
+        CAPPluginMethod(
+            name: "destroySqueezebackAd",
+            returnType: CAPPluginReturnPromise
+        ),
+
+        CAPPluginMethod(
             name: "showNativeAd",
             returnType: CAPPluginReturnPromise
         ),
@@ -109,6 +126,7 @@ public class AdMobNextGenPlugin: CAPPlugin, CAPBridgedPlugin {
     private var appOpenExecutor: AppOpenExecutor!
     private var bannerExecutor: BannerExecutor!
     private var pictureInPictureExecutor: PictureInPictureExecutor!
+    private var squeezebackExecutor: SqueezebackExecutor!
     private var nativeExecutor: NativeExecutor!
     private var interstitialExecutor: InterstitialExecutor!
     private var rewardedExecutor: RewardedExecutor!
@@ -121,10 +139,13 @@ public class AdMobNextGenPlugin: CAPPlugin, CAPBridgedPlugin {
         self.appOpenExecutor = AppOpenExecutor(plugin: self)
         self.bannerExecutor = BannerExecutor(plugin: self)
         self.pictureInPictureExecutor = PictureInPictureExecutor(plugin: self)
+        self.squeezebackExecutor = SqueezebackExecutor(plugin: self)
         self.nativeExecutor = NativeExecutor(plugin: self)
         self.interstitialExecutor = InterstitialExecutor(plugin: self)
         self.rewardedExecutor = RewardedExecutor(plugin: self)
-        self.rewardedInterstitialExecutor = RewardedInterstitialExecutor(plugin: self)
+        self.rewardedInterstitialExecutor = RewardedInterstitialExecutor(
+            plugin: self
+        )
     }
 
     @objc func initialize(_ call: CAPPluginCall) {
@@ -210,6 +231,22 @@ public class AdMobNextGenPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func destroyPictureInPicture(_ call: CAPPluginCall) {
         pictureInPictureExecutor.destroyAd()
         call.resolve()
+    }
+
+    @objc func loadSqueezebackAd(_ call: CAPPluginCall) {
+        squeezebackExecutor.loadAd(call)
+    }
+
+    @objc func showSqueezebackAd(_ call: CAPPluginCall) {
+        squeezebackExecutor.showAd(call)
+    }
+
+    @objc func hideSqueezebackAd(_ call: CAPPluginCall) {
+        squeezebackExecutor.hideAd(call)
+    }
+
+    @objc func destroySqueezebackAd(_ call: CAPPluginCall) {
+        squeezebackExecutor.destroyAd(call)
     }
 
     @objc func showNativeAd(_ call: CAPPluginCall) {
